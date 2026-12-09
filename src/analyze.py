@@ -1,7 +1,7 @@
 """
 analyze.py — Thermal degradation study analysis for pi5-thermal-study
 
-Reads all paired inference/system CSVs from results/raw_csv/, merges them
+Reads all paired inference/system CSVs from raw_csv/ and results/raw_csv/, merges them
 with the manual USB power log, and produces:
   - results/tables/summary_table.csv   (one row per of the 18 configs)
   - results/tables/summary_table.md    (same, markdown for paper drafting)
@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 # Paths
 # ---------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent.parent
-RAW_DIR = ROOT / "results" / "raw_csv"
+RAW_DIRS = (ROOT / "raw_csv", ROOT / "results" / "raw_csv")
 FIG_DIR = ROOT / "results" / "figures"
 TABLE_DIR = ROOT / "results" / "tables"
 POWER_LOG = ROOT / "results" / "power_log.csv"
@@ -45,7 +45,7 @@ FILENAME_RE = re.compile(
 
 def discover_runs():
     """Pair up inference/system CSVs by their shared run_stem."""
-    files = sorted(RAW_DIR.glob("*.csv"))
+    files = sorted(path for raw_dir in RAW_DIRS for path in raw_dir.glob("*.csv"))
     runs = {}
     skipped = []
     for f in files:
@@ -319,7 +319,8 @@ def plot_power_by_format(summary):
 def main():
     runs = discover_runs()
     if not runs:
-        print("[error] No complete runs found in results/raw_csv/. Nothing to analyze.")
+        print(f"[error] No complete runs found in {', '.join(str(path) for path in RAW_DIRS)}. "
+              "Nothing to analyze.")
         sys.exit(1)
 
     power_df = load_power_log()

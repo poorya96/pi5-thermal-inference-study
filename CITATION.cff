@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Code and data for: Thermal Degradation of Vision-Model Inference on Raspberry Pi 5"
+authors:
+  - family-names: Hassanzadeh
+    given-names: Poorya
+    orcid: "https://orcid.org/0009-0005-4787-9694"
+    affiliation: "Islamic Azad University, Tabriz, Iran"
+version: 1.0.0
+date-released: "2026-12-09"
+license: MIT
+repository-code: "https://github.com/poorya96/pi5-thermal-inference-study"
