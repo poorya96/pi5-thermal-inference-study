@@ -1,7 +1,7 @@
 """
 analyze.py — Thermal degradation study analysis for pi5-thermal-study
 
-Reads all paired inference/system CSVs from raw_csv/ and results/raw_csv/, merges them
+Reads all paired inference/system CSVs from results/raw_csv/, merges them
 with the manual USB power log, and produces:
   - results/tables/summary_table.csv   (one row per of the 18 configs)
   - results/tables/summary_table.md    (same, markdown for paper drafting)
@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 # Paths
 # ---------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent.parent
-RAW_DIRS = (ROOT / "raw_csv", ROOT / "results" / "raw_csv")
+RAW_DIRS = (ROOT / "results" / "raw_csv",)
 FIG_DIR = ROOT / "results" / "figures"
 TABLE_DIR = ROOT / "results" / "tables"
 POWER_LOG = ROOT / "results" / "power_log.csv"
