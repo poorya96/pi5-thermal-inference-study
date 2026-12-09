@@ -46,7 +46,6 @@ pi5-thermal-inference-study/
 ├── CITATION.cff
 ├── requirements.txt
 ├── run_all.sh               helper for launching several runs in sequence
-├── raw_csv/                 checked-in raw logs from the study
 ├── src/
 │   ├── check_pi.sh          prints temperature, clock, throttle state, RAM
 │   ├── logger.py            system logger (5 s interval)
@@ -55,7 +54,7 @@ pi5-thermal-inference-study/
 │   └── verify_models.py     pre-flight check of model/runtime files
 ├── results/
 │   ├── power_log.csv        manual USB power readings
-│   ├── raw_csv/             output directory for new experiment runs
+│   ├── raw_csv/             checked-in raw logs and output for new experiment runs
 │   ├── figures/             generated analysis plots
 │   └── tables/summary_table.csv
 └── notebooks/
@@ -140,11 +139,11 @@ bash run_all.sh
 python src/analyze.py
 ```
 
-This reads the checked-in runs in `raw_csv/` and any new runs in `results/raw_csv/`, then writes `results/tables/summary_table.csv` and the figures in `results/figures/`.
+This reads the checked-in runs and any new runs in `results/raw_csv/`, then writes `results/tables/summary_table.csv` and the figures in `results/figures/`.
 
 ## Data files
 
-Raw logs follow `{model}_{format}_{cooling}_{YYYYMMDD_HHMMSS}_{inference|system}.csv` (for example, `yolov8n_onnx_passive_20260624_214042_inference.csv`). The timestamp is when logging started, after the warm-up. The checked-in files are in `raw_csv/`; new runs are written to `results/raw_csv/`.
+Raw logs follow `{model}_{format}_{cooling}_{YYYYMMDD_HHMMSS}_{inference|system}.csv` (for example, `yolov8n_onnx_passive_20260624_214042_inference.csv`). The timestamp is when logging started, after the warm-up. Checked-in files and new runs are in `results/raw_csv/`.
 
 - `*_inference.csv` (one row per processed frame): `timestamp` is local wall-clock time; `elapsed_seconds` is time since the timed run began; `frame_idx` is the zero-based frame counter; `inference_ms` is the measured duration of the Ultralytics call in milliseconds.
 - `*_system.csv` (sampled every 5 seconds): `timestamp` is local wall-clock time; `elapsed_seconds` is time since logging began; `temperature_C` is board CPU temperature; `cpu_freq_MHz` is ARM CPU clock frequency; `throttle_status` is the firmware throttle-status string; `fps` is rolling throughput; `ram_usage_MB` is the logger process's resident memory; `cpu_percent` is CPU utilization.
@@ -172,4 +171,3 @@ The `LICENSE` file covers the code (MIT). The raw data and figures are licensed 
 ## How to cite
 
 Use the repository citation metadata in [`CITATION.cff`](CITATION.cff). The publication DOI will be added after the paper is published.
-
